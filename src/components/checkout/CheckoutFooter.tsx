@@ -25,16 +25,12 @@ const CheckoutFooter = ({
     shippingAddress,
     cardData,
     installments,
-    pixDiscount,
     quantity
   } = useCart();
   const { processPayment, isLoading } = usePayment();
   const { trackPurchase: metaTrackPurchase } = useMetaPixel();
   const [showAddressWarning, setShowAddressWarning] = useState(false);
-  const subtotal = product.price * product.quantity;
-  const voucher = -5.00;
-  const coins = -0.50;
-  const total = subtotal + selectedShipping.price + voucher + coins - pixDiscount;
+  const total = totalPriceInCents / 100;
   const isAddressValid = () => {
     return customer.name && customer.email && customer.document && validateCPF(customer.document) && shippingAddress.street && shippingAddress.number && shippingAddress.neighborhood && shippingAddress.city && shippingAddress.state && shippingAddress.zipcode;
   };

@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { paymentErrorMessage } from '@/lib/paymentError';
 
 declare global {
   interface Window {
@@ -149,7 +150,7 @@ export const usePayment = () => {
       });
 
       if (invokeError) {
-        throw new Error(invokeError.message);
+        throw new Error(await paymentErrorMessage(invokeError));
       }
 
       if (!result.success) {

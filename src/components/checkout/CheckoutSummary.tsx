@@ -2,7 +2,7 @@ import { ChevronDown } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 
 const CheckoutSummary = () => {
-  const { product, selectedShipping, paymentMethod, pixDiscount, voucherDiscount, totalPrice, quantity } = useCart();
+  const { product, selectedShipping, paymentMethod, pixDiscount, voucherDiscount, totalPriceInCents, quantity } = useCart();
   
   const subtotal = product.price * product.quantity;
   // Determine discount percentage based on quantity
@@ -38,7 +38,7 @@ const CheckoutSummary = () => {
         )}
         <div className="flex justify-between pt-2 border-t border-border">
           <span className="text-sm font-medium text-foreground">Total do Pedido</span>
-          <span className="text-lg font-bold text-primary">R$ {totalPrice.toFixed(2).replace('.', ',')}</span>
+          <span className="text-lg font-bold text-primary">R$ {(totalPriceInCents / 100).toFixed(2).replace('.', ',')}</span>
         </div>
       </div>
     </div>

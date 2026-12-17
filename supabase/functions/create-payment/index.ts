@@ -84,11 +84,11 @@ serve(async (req) => {
       body: JSON.stringify(payload),
     });
     const text = await res.text();
-    console.log('Masterfy create:', res.status, text.slice(0, 1500));
+    console.log('Masterfy create:', res.status);
     let data: any = {};
     try { data = JSON.parse(text); } catch { /* ignore */ }
     if (!res.ok || !data?.data?.copypaste) {
-      return json({ error: data.message || `Payment failed (${res.status})`, details: data.details || data.code }, res.status >= 400 ? res.status : 500);
+      return json({ error: data.message || `Payment failed (${res.status})`, code: data.code, details: data.details }, res.status >= 400 ? res.status : 500);
     }
     return json({
       success: true,
